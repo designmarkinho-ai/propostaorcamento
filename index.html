@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Proposta de Orçamento — Landing Page de Alta Conversão">
+  <title>Proposta de Orçamento | Vort</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: #080808;
+      color: #e8e8e8;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(1rem, 4vw, 2.5rem) clamp(0.75rem, 4vw, 1.5rem);
+    }
+
+    .page {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    /* CARD */
+    .card {
+      background: #0c0c0c;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 0.5px solid rgba(255,255,255,0.07);
+    }
+
+    /* HEADER */
+    .card-header {
+      padding: clamp(1.4rem, 5vw, 2rem) clamp(1.25rem, 5vw, 2rem) clamp(1.2rem, 4vw, 1.7rem);
+      border-bottom: 0.5px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 3vw, 16px);
+    }
+
+    .logo-wrap {
+      width: clamp(38px, 8vw, 46px);
+      height: clamp(38px, 8vw, 46px);
+      flex-shrink: 0;
+      background: #e00;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(8px, 1.8vw, 11px);
+    }
+
+    .logo-wrap svg { width: 100%; height: 100%; display: block; }
+
+    .header-text { flex: 1; min-width: 0; }
+
+    .header-title {
+      font-size: clamp(1.35rem, 5.5vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: #fff;
+      letter-spacing: -0.03em;
+    }
+
+    .header-sub {
+      font-size: clamp(11px, 2.8vw, 13px);
+      color: rgba(200,200,200,0.45);
+      margin-top: 4px;
+      line-height: 1.4;
+      font-weight: 400;
+    }
+
+    /* BODY */
+    .card-body {
+      padding: 0 clamp(1.25rem, 5vw, 2rem) clamp(1.5rem, 5vw, 2rem);
+    }
+
+    /* SECTION */
+    .section-toggle {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: rgba(200,200,200,0.3);
+      text-transform: uppercase;
+      margin: clamp(1.4rem, 4vw, 2rem) 0 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      min-height: 40px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .section-toggle:hover { color: rgba(200,200,200,0.5); }
+
+    .arrow {
+      display: inline-block;
+      transition: transform 0.25s ease;
+      font-size: 9px;
+      color: rgba(200,200,200,0.3);
+      flex-shrink: 0;
+    }
+    .arrow.open { transform: rotate(90deg); }
+
+    /* COLLAPSIBLE */
+    .collapsible {
+      overflow: hidden;
+      transition: max-height 0.32s ease, opacity 0.25s ease;
+    }
+    .collapsible.hidden { max-height: 0 !important; opacity: 0; }
+
+    /* ITEMS */
+    .items-list { display: flex; flex-direction: column; gap: 4px; }
+
+    .item-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.03);
+      border: 0.5px solid rgba(255,255,255,0.06);
+      transition: background 0.18s;
+    }
+    .item-row:hover { background: rgba(255,255,255,0.055); }
+
+    .item-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.22);
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    .item-text {
+      font-size: clamp(12px, 3vw, 13px);
+      color: rgba(220,220,220,0.72);
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    /* STRUCT GRID */
+    .struct-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .struct-pill {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+      border: 0.5px solid rgba(255,255,255,0.06);
+      font-size: clamp(11px, 2.8vw, 12px);
+      color: rgba(200,200,200,0.65);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 400;
+    }
+
+    .struct-pill.full { grid-column: 1 / -1; border-color: rgba(255,255,255,0.09); }
+
+    .struct-num {
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.22);
+      min-width: 14px;
+    }
+
+    /* COSTS */
+    .costs-row { display: flex; gap: 6px; }
+
+    .cost-card {
+      flex: 1;
+      padding: 12px 13px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.025);
+      border: 0.5px solid rgba(255,255,255,0.06);
+    }
+
+    .cost-label {
+      font-size: 10px;
+      color: rgba(200,200,200,0.32);
+      margin-bottom: 5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .cost-value {
+      font-size: clamp(12px, 3vw, 13px);
+      font-weight: 500;
+      color: rgba(220,220,220,0.68);
+    }
+
+    /* DIVIDER */
+    .divider {
+      height: 0.5px;
+      background: rgba(255,255,255,0.07);
+      margin: clamp(1.4rem, 4vw, 2rem) 0;
+    }
+
+    /* SUMMARY */
+    .summary {
+      background: #fff;
+      border-radius: 13px;
+      padding: clamp(1rem, 4vw, 1.5rem);
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .summary-brand { display: flex; align-items: center; gap: 9px; }
+
+    .summary-logo {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: #e00;
+      display: flex; align-items: center; justify-content: center;
+      padding: 6px; flex-shrink: 0;
+    }
+    .summary-logo svg { width: 100%; height: 100%; display: block; }
+
+    .summary-brand-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0c0c0c;
+      letter-spacing: -0.01em;
+    }
+
+    .summary-badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.35);
+      background: rgba(0,0,0,0.06);
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .summary-desc {
+      font-size: clamp(11px, 2.8vw, 13px);
+      color: rgba(0,0,0,0.48);
+      margin-bottom: 1.1rem;
+    }
+
+    .summary-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 0.5px solid rgba(0,0,0,0.07);
+      font-size: clamp(12px, 3vw, 13px);
+    }
+
+    .summary-line-lbl { color: rgba(0,0,0,0.48); }
+    .summary-line-val { color: #0c0c0c; font-weight: 500; white-space: nowrap; }
+
+    .summary-line.total { border-bottom: none; padding-top: 13px; }
+    .summary-line.total .summary-line-lbl {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(0,0,0,0.35);
+    }
+    .summary-line.total .summary-line-val {
+      font-size: clamp(1.5rem, 6vw, 1.75rem);
+      font-weight: 700;
+      color: #0c0c0c;
+      letter-spacing: -0.04em;
+    }
+
+    /* BUTTONS */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 1.1rem;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(12px, 3.2vw, 13px);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-dark { background: #0c0c0c; color: #fff; }
+    .btn-dark:hover { opacity: 0.85; }
+
+    .btn-wpp { background: #25d366; color: #fff; }
+    .btn-wpp:hover { opacity: 0.88; }
+
+    .wpp-icon { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* FOOTER */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem clamp(1.25rem, 5vw, 2rem) clamp(1.2rem, 4vw, 1.6rem);
+      border-top: 0.5px solid rgba(255,255,255,0.05);
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .footer-brand {
+      font-size: 11px; font-weight: 600;
+      color: rgba(200,200,200,0.18);
+      letter-spacing: 0.12em; text-transform: uppercase;
+    }
+
+    .footer-date { font-size: 11px; color: rgba(200,200,200,0.18); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+
+      <!-- HEADER -->
+      <div class="card-header">
+        <div class="logo-wrap">
+          <svg viewBox="0 0 195 181" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M194.028 16.4198L194.115 66.3622C194.115 68.8321 192.764 71.3264 190.826 73.1382L141.154 119.717L141.154 172.812C141.154 175.94 138.589 178.978 135.878 179.978C132.57 181.196 128.105 181.278 125.375 178.71L2.81633 63.7867C1.31171 62.3811 0 59.7975 0 58.1238L0.0675072 7.11705C0.0675071 3.96468 3.9255 1.11291 6.61644 0.365432C10.513 -0.707016 14.3131 0.64981 17.3899 3.53407L140.932 119.368L141.067 49.2354C141.067 47.1636 142.437 44.8318 143.816 43.3044L177.631 11.6262C180.11 9.30259 183.959 8.39262 187.383 9.26195C190.286 10.0013 194.018 12.7231 194.028 16.4198Z" fill="white"/>
+          </svg>
+        </div>
+        <div class="header-text">
+          <div class="header-title">Proposta de<br>Orçamento</div>
+          <div class="header-sub">Landing Page de Alta Conversão</div>
+        </div>
+      </div>
+
+      <!-- BODY -->
+      <div class="card-body">
+
+        <!-- INCLUSO -->
+        <div class="section-toggle" onclick="toggle('incluso','ic')" role="button" aria-expanded="true">
+          <span class="arrow open" id="ic">▶</span> O que está incluso
+        </div>
+        <div class="collapsible items-list" id="incluso" style="max-height:700px;opacity:1;">
+          <div class="item-row"><div class="item-dot"></div><span class="item-text">Copywriting estratégica focada em geração de leads e conversão</span></div>
+          <div class="item-row"><div class="item-dot"></div><span class="item-text">UX Design voltado para melhor experiência do usuário e resultados</span></div>
+          <div class="item-row"><div class="item-dot"></div><span class="item-text">Desenvolvimento completo em WordPress + Elementor</span></div>
+          <div class="item-row"><div class="item-dot"></div><span class="item-text">Licença Elementor Pro inclusa (≈ R$ 500/ano)</span></div>
+          <div class="item-row"><div class="item-dot"></div><span class="item-text">Configuração completa da infraestrutura do projeto</span></div>
+          <div class="item-row"><div class="item-dot"></div><span class="item-text">Otimização do Cloudflare para desempenho e segurança</span></div>
+          <div class="item-row"><div class="item-dot"></div><span class="item-text">Configuração do servidor e ambiente de hospedagem</span></div>
+          <div class="item-row"><div class="item-dot"></div><span class="item-text">Publicação e entrega do projeto totalmente funcional</span></div>
+        </div>
+
+        <!-- ESTRUTURA -->
+        <div class="section-toggle" onclick="toggle('estrutura','ec')" role="button" aria-expanded="true">
+          <span class="arrow open" id="ec">▶</span> Estrutura da página
+        </div>
+        <div class="collapsible struct-grid" id="estrutura" style="max-height:300px;opacity:1;">
+          <div class="struct-pill"><span class="struct-num">01</span> Início</div>
+          <div class="struct-pill"><span class="struct-num">02</span> Serviços</div>
+          <div class="struct-pill"><span class="struct-num">03</span> Quem Somos</div>
+          <div class="struct-pill"><span class="struct-num">04</span> Cases de Sucesso</div>
+          <div class="struct-pill"><span class="struct-num">05</span> FAQ</div>
+          <div class="struct-pill"><span class="struct-num">06</span> Contato</div>
+          <div class="struct-pill full"><span class="struct-num">★</span><span style="color:rgba(220,220,220,.8);">Botão de Orçamento em destaque</span></div>
+        </div>
+
+        <!-- CUSTOS -->
+        <div class="section-toggle" onclick="toggle('custos','cc')" role="button" aria-expanded="true">
+          <span class="arrow open" id="cc">▶</span> Custos externos (não inclusos)
+        </div>
+        <div class="collapsible costs-row" id="custos" style="max-height:120px;opacity:1;">
+          <div class="cost-card">
+            <div class="cost-label">Domínio</div>
+            <div class="cost-value">≈ R$ 40/ano</div>
+          </div>
+          <div class="cost-card">
+            <div class="cost-label">Hospedagem</div>
+            <div class="cost-value">R$ 50–150/mês</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUMMARY -->
+        <div class="summary">
+          <div class="summary-top">
+            <div class="summary-brand">
+              <div class="summary-logo">
+                <svg viewBox="0 0 195 181" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M194.028 16.4198L194.115 66.3622C194.115 68.8321 192.764 71.3264 190.826 73.1382L141.154 119.717L141.154 172.812C141.154 175.94 138.589 178.978 135.878 179.978C132.57 181.196 128.105 181.278 125.375 178.71L2.81633 63.7867C1.31171 62.3811 0 59.7975 0 58.1238L0.0675072 7.11705C0.0675071 3.96468 3.9255 1.11291 6.61644 0.365432C10.513 -0.707016 14.3131 0.64981 17.3899 3.53407L140.932 119.368L141.067 49.2354C141.067 47.1636 142.437 44.8318 143.816 43.3044L177.631 11.6262C180.11 9.30259 183.959 8.39262 187.383 9.26195C190.286 10.0013 194.018 12.7231 194.028 16.4198Z" fill="white"/>
+                </svg>
+              </div>
+              <span class="summary-brand-name">Vort</span>
+            </div>
+            <span class="summary-badge">Proposta ativa</span>
+          </div>
+          <p class="summary-desc">Landing Page de Alta Conversão — Junho 2026</p>
+
+          <div class="summary-line">
+            <span class="summary-line-lbl">Desenvolvimento + Design</span>
+            <span class="summary-line-val">R$ 2.000,00</span>
+          </div>
+          <div class="summary-line">
+            <span class="summary-line-lbl">Elementor Pro (incluso)</span>
+            <span class="summary-line-val">R$ 500,00</span>
+          </div>
+          <div class="summary-line total">
+            <span class="summary-line-lbl">Investimento total</span>
+            <span class="summary-line-val">R$ 2.500,00</span>
+          </div>
+
+          <div class="btn-group">
+            <a class="btn btn-wpp" href="https://wa.me/5581986642033" target="_blank" rel="noopener noreferrer">
+              <svg class="wpp-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              Fechar pelo WhatsApp
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="card-footer">
+        <span class="footer-brand">Vort</span>
+        <span class="footer-date">Válida — Junho 2026</span>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function toggle(id, iconId) {
+      var el = document.getElementById(id);
+      var ic = document.getElementById(iconId);
+      var isHidden = el.classList.contains('hidden');
+      el.classList.toggle('hidden', !isHidden);
+      ic.classList.toggle('open', !isHidden);
+      var btn = ic.closest('[role="button"]');
+      if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+  </script>
+</body>
+</html>
